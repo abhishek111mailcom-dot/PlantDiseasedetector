@@ -1,3 +1,5 @@
-altair
-pandas
 streamlit
+torch
+torchvision
+pillow
+numpy
