@@ -30,11 +30,11 @@ def load_model():
         )
         return model.to(device)
     
-    with open("/app/models/class_names.json") as f:
+    with open("models/class_names.json") as f:
         class_names = json.load(f)
     
     model = build_model(len(class_names))
-    model.load_state_dict(torch.load("/app/models/final_best.pth", map_location=device))
+    model.load_state_dict(torch.load("models/final_best.pth", map_location=device))
     model.eval()
     return model, class_names, device
 
