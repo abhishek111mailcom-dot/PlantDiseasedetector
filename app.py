@@ -15,10 +15,11 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
+    torch.set_num_threads(1)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     def build_model(num_classes):
-        model = models.efficientnet_b4(weights="DEFAULT")
+        model = models.efficientnet_b4(weights=None)
         for param in model.parameters():
             param.requires_grad = False
         model.classifier = nn.Sequential(
