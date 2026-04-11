@@ -54,4 +54,4 @@ gr.Interface(
     outputs=gr.Label(num_top_classes=3),
     title="🌿 Plant Disease Detector",
     description="Upload a leaf image to detect plant diseases. Model: EfficientNetB4 | Accuracy: 99.28% | 38 classes"
-).launch(server_name="0.0.0.0", server_port=7860)
+).launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
