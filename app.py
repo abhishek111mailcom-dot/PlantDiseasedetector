@@ -4,9 +4,12 @@ import torch.nn as nn
 from torchvision import transforms, models
 from PIL import Image
 import json
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def load_model():
-    with open("models/class_names.json") as f:
+    with open(os.path.join(BASE_DIR, "models", "class_names.json")) as f:
         class_names = json.load(f)
     model = models.efficientnet_b4(weights=None)
     model.classifier = nn.Sequential(
@@ -16,7 +19,10 @@ def load_model():
         nn.Dropout(p=0.3),
         nn.Linear(512, len(class_names))
     )
-    model.load_state_dict(torch.load("models/final_best.pth", map_location="cpu"))
+    model.load_state_dict(torch.load(
+        os.path.join(BASE_DIR, "models", "final_best.pth"),
+        map_location="cpu"
+    ))
     model.eval()
     return model, class_names
 
@@ -48,4 +54,4 @@ gr.Interface(
     outputs=gr.Label(num_top_classes=3),
     title="🌿 Plant Disease Detector",
     description="Upload a leaf image to detect plant diseases. Model: EfficientNetB4 | Accuracy: 99.28% | 38 classes"
-).launch()
+).launch(server_name="0.0.0.0", server_port=7860)
